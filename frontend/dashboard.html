@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Pharmacy Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-root"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">Rx</span><div class="brand-title"><strong>PharmaCare</strong><span>Management System</span></div></div>
+      <nav class="nav-menu">
+        <a class="nav-link" data-page-link="dashboard" href="dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a class="nav-link" data-page-link="medicines" href="medicines.html"><i class="fa-solid fa-pills"></i><span>Medicines</span></a>
+        <a class="nav-link" data-page-link="billing" href="billing.html"><i class="fa-solid fa-cash-register"></i><span>Billing</span></a>
+        <a class="nav-link" data-page-link="suppliers" data-role="admin" href="suppliers.html"><i class="fa-solid fa-truck-medical"></i><span>Suppliers</span></a>
+        <a class="nav-link" data-page-link="customers" data-role="admin" href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a class="nav-link" data-page-link="reports" data-role="admin" href="reports.html"><i class="fa-solid fa-file-chart-column"></i><span>Reports</span></a>
+        <a class="nav-link" data-page-link="users" data-role="admin" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-action" id="darkModeToggle"><i class="fa-solid fa-moon"></i><span>Dark Mode</span></button>
+        <button class="sidebar-action" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button><div><span class="page-kicker">Overview</span><h1 class="page-title">Dashboard</h1></div></div>
+        <div class="user-chip"><span class="avatar" data-avatar>A</span><div><strong data-user-name>Admin</strong><br><span class="role-badge" data-user-role>Admin</span></div></div>
+      </header>
+      <section class="page-content grid">
+        <div class="grid grid-5">
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></span><span class="stat-number" id="statTotalStock">0</span><span class="stat-label">Total units in stock</span></article>
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span><span class="stat-number" id="statTodaySales">0</span><span class="stat-label">Today's sales</span></article>
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span class="stat-number" id="statLowStock">0</span><span class="stat-label">Low stock alerts</span></article>
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-user-group"></i></span><span class="stat-number" id="statCustomers">0</span><span class="stat-label">Total customers</span></article>
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></span><span class="stat-number" id="statExpiring">0</span><span class="stat-label">Expiring soon</span></article>
+        </div>
+        <div class="grid grid-2">
+          <section class="card">
+            <div class="card-header"><div><h2>Last 7 Days Sales</h2><p>Daily revenue trend from live database records.</p></div></div>
+            <canvas id="salesChart" height="160"></canvas>
+          </section>
+          <section class="card">
+            <div class="card-header"><div><h2>Recent Transactions</h2><p>Latest 5 invoices generated.</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Date</th></tr></thead><tbody id="recentTransactionsBody"><tr><td colspan="4">Loading...</td></tr></tbody></table></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

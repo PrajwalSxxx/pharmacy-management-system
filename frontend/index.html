@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Pharmacy Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <div id="toast-root"></div>
+  <section class="auth-card">
+    <div class="auth-hero">
+      <span class="auth-pill"><i class="fa-solid fa-prescription-bottle-medical"></i> College Mini Project</span>
+      <h1>Smart Pharmacy Management</h1>
+      <p>Manage stock, billing, suppliers, customers, reports, and staff accounts with a clean REST API and vanilla JavaScript frontend.</p>
+    </div>
+    <div class="auth-form-wrap">
+      <h2>Welcome back</h2>
+      <p>Login with your pharmacy account to continue.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="admin123">
+        </div>
+        <button class="btn" type="submit" id="loginButton"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+      </form>
+      <div class="demo-credentials">
+        <strong>Default demo credentials</strong>
+        <span>Admin: username <b>admin</b>, password <b>admin123</b></span>
+        <span>Staff: username <b>staff</b>, password <b>staff123</b></span>
+      </div>
+    </div>
+  </section>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

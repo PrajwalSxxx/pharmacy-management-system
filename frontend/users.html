@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users | Pharmacy Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-root"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">Rx</span><div class="brand-title"><strong>PharmaCare</strong><span>Management System</span></div></div>
+      <nav class="nav-menu">
+        <a class="nav-link" data-page-link="dashboard" href="dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a><a class="nav-link" data-page-link="medicines" href="medicines.html"><i class="fa-solid fa-pills"></i><span>Medicines</span></a><a class="nav-link" data-page-link="billing" href="billing.html"><i class="fa-solid fa-cash-register"></i><span>Billing</span></a><a class="nav-link" data-page-link="suppliers" data-role="admin" href="suppliers.html"><i class="fa-solid fa-truck-medical"></i><span>Suppliers</span></a><a class="nav-link" data-page-link="customers" data-role="admin" href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a><a class="nav-link" data-page-link="reports" data-role="admin" href="reports.html"><i class="fa-solid fa-file-chart-column"></i><span>Reports</span></a><a class="nav-link" data-page-link="users" data-role="admin" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users</span></a>
+      </nav>
+      <div class="sidebar-footer"><button class="sidebar-action" id="darkModeToggle"><i class="fa-solid fa-moon"></i><span>Dark Mode</span></button><button class="sidebar-action" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="topbar-left"><button class="icon-button" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button><div><span class="page-kicker">Admin Only</span><h1 class="page-title">User Management</h1></div></div><div class="user-chip"><span class="avatar" data-avatar>A</span><div><strong data-user-name>Admin</strong><br><span class="role-badge" data-user-role>Admin</span></div></div></header>
+      <section class="page-content"><div class="card"><div class="toolbar"><input class="search-input" id="userSearch" type="search" placeholder="Search users"><button class="btn" id="addUserBtn"><i class="fa-solid fa-user-plus"></i> Add Staff</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody id="userTableBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div></section>
+    </main>
+  </div>
+  <div class="modal" id="userModal"><div class="modal-content"><div class="modal-header"><h2 id="userModalTitle">Add User</h2><button class="close-btn" data-close-modal="userModal">&times;</button></div><form id="userForm"><input type="hidden" id="userId"><div class="form-grid"><div class="field"><label>Full Name</label><input id="fullName" required></div><div class="field"><label>Username</label><input id="username" required></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="Leave blank while editing"></div><div class="field"><label>Role</label><select id="role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div><div class="field"><label>Status</label><select id="isActive"><option value="1">Active</option><option value="0">Inactive</option></select></div></div><div class="form-actions"><button class="btn secondary" type="button" data-close-modal="userModal">Cancel</button><button class="btn" type="submit">Save User</button></div></form></div></div>
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

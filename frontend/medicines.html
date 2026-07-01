@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicines | Pharmacy Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-root"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">Rx</span><div class="brand-title"><strong>PharmaCare</strong><span>Management System</span></div></div>
+      <nav class="nav-menu">
+        <a class="nav-link" data-page-link="dashboard" href="dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a class="nav-link" data-page-link="medicines" href="medicines.html"><i class="fa-solid fa-pills"></i><span>Medicines</span></a>
+        <a class="nav-link" data-page-link="billing" href="billing.html"><i class="fa-solid fa-cash-register"></i><span>Billing</span></a>
+        <a class="nav-link" data-page-link="suppliers" data-role="admin" href="suppliers.html"><i class="fa-solid fa-truck-medical"></i><span>Suppliers</span></a>
+        <a class="nav-link" data-page-link="customers" data-role="admin" href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a class="nav-link" data-page-link="reports" data-role="admin" href="reports.html"><i class="fa-solid fa-file-chart-column"></i><span>Reports</span></a>
+        <a class="nav-link" data-page-link="users" data-role="admin" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users</span></a>
+      </nav>
+      <div class="sidebar-footer"><button class="sidebar-action" id="darkModeToggle"><i class="fa-solid fa-moon"></i><span>Dark Mode</span></button><button class="sidebar-action" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="topbar-left"><button class="icon-button" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button><div><span class="page-kicker">Inventory</span><h1 class="page-title">Medicine Management</h1></div></div><div class="user-chip"><span class="avatar" data-avatar>A</span><div><strong data-user-name>Admin</strong><br><span class="role-badge" data-user-role>Admin</span></div></div></header>
+      <section class="page-content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-group"><input class="search-input" id="medicineSearch" type="search" placeholder="Search name, batch, manufacturer"><select id="categoryFilter"><option value="">All categories</option></select><select id="statusFilter"><option value="">All stock</option><option value="low">Low stock</option><option value="expiring">Expiring soon</option><option value="expired">Expired</option></select></div>
+            <button class="btn" id="addMedicineBtn" data-admin-only><i class="fa-solid fa-plus"></i> Add Medicine</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Category</th><th>Batch</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Status</th><th data-admin-only>Actions</th></tr></thead><tbody id="medicineTableBody"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
+          <div class="pagination"><button class="btn secondary small" id="prevPage">Prev</button><span id="pageInfo">Page 1</span><button class="btn secondary small" id="nextPage">Next</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal" id="medicineModal">
+    <div class="modal-content wide">
+      <div class="modal-header"><h2 id="medicineModalTitle">Add Medicine</h2><button class="close-btn" data-close-modal="medicineModal">&times;</button></div>
+      <form id="medicineForm">
+        <input type="hidden" id="medicineId">
+        <div class="form-grid">
+          <div class="field"><label>Name</label><input id="medicineName" required></div>
+          <div class="field"><label>Category</label><select id="medicineCategory"></select></div>
+          <div class="field"><label>Batch Number</label><input id="medicineBatch" required></div>
+          <div class="field"><label>Manufacturer</label><input id="medicineManufacturer" required></div>
+          <div class="field"><label>Supplier</label><select id="medicineSupplier"><option value="">No supplier</option></select></div>
+          <div class="field"><label>Unit</label><select id="medicineUnit" required><option value="tablet">Tablet</option><option value="capsule">Capsule</option><option value="syrup">Syrup</option><option value="injection">Injection</option><option value="ointment">Ointment</option><option value="drops">Drops</option></select></div>
+          <div class="field"><label>Purchase Price</label><input id="medicinePurchasePrice" type="number" step="0.01" min="0" required></div>
+          <div class="field"><label>Selling Price</label><input id="medicineSellingPrice" type="number" step="0.01" min="0" required></div>
+          <div class="field"><label>Quantity</label><input id="medicineQuantity" type="number" min="0" required></div>
+          <div class="field"><label>Reorder Level</label><input id="medicineReorder" type="number" min="0" required></div>
+          <div class="field"><label>Expiry Date</label><input id="medicineExpiry" type="date" required></div>
+        </div>
+        <div class="form-actions"><button class="btn secondary" type="button" data-close-modal="medicineModal">Cancel</button><button class="btn" type="submit">Save Medicine</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/medicines.js"></script>
+</body>
+</html>

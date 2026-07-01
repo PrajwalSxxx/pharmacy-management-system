@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppliers | Pharmacy Management System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-root"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">Rx</span><div class="brand-title"><strong>PharmaCare</strong><span>Management System</span></div></div>
+      <nav class="nav-menu">
+        <a class="nav-link" data-page-link="dashboard" href="dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a><a class="nav-link" data-page-link="medicines" href="medicines.html"><i class="fa-solid fa-pills"></i><span>Medicines</span></a><a class="nav-link" data-page-link="billing" href="billing.html"><i class="fa-solid fa-cash-register"></i><span>Billing</span></a><a class="nav-link" data-page-link="suppliers" data-role="admin" href="suppliers.html"><i class="fa-solid fa-truck-medical"></i><span>Suppliers</span></a><a class="nav-link" data-page-link="customers" data-role="admin" href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a><a class="nav-link" data-page-link="reports" data-role="admin" href="reports.html"><i class="fa-solid fa-file-chart-column"></i><span>Reports</span></a><a class="nav-link" data-page-link="users" data-role="admin" href="users.html"><i class="fa-solid fa-user-shield"></i><span>Users</span></a>
+      </nav>
+      <div class="sidebar-footer"><button class="sidebar-action" id="darkModeToggle"><i class="fa-solid fa-moon"></i><span>Dark Mode</span></button><button class="sidebar-action" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="topbar-left"><button class="icon-button" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button><div><span class="page-kicker">Procurement</span><h1 class="page-title">Suppliers</h1></div></div><div class="user-chip"><span class="avatar" data-avatar>A</span><div><strong data-user-name>Admin</strong><br><span class="role-badge" data-user-role>Admin</span></div></div></header>
+      <section class="page-content grid">
+        <div class="card">
+          <div class="toolbar"><div class="toolbar-group"><input class="search-input" id="supplierSearch" type="search" placeholder="Search suppliers"></div><button class="btn" id="addSupplierBtn"><i class="fa-solid fa-plus"></i> Add Supplier</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th>Medicines Supplied</th><th>Actions</th></tr></thead><tbody id="supplierTableBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="toolbar"><div><h2 style="margin:0">Purchase Orders</h2><p style="margin:4px 0 0;color:var(--muted)">Receive an order to automatically increase stock.</p></div><button class="btn" id="addOrderBtn"><i class="fa-solid fa-cart-plus"></i> New Order</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Supplier</th><th>Order Date</th><th>Status</th><th>Total</th><th>Items</th><th>Actions</th></tr></thead><tbody id="orderTableBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal" id="supplierModal"><div class="modal-content"><div class="modal-header"><h2 id="supplierModalTitle">Add Supplier</h2><button class="close-btn" data-close-modal="supplierModal">&times;</button></div><form id="supplierForm"><input type="hidden" id="supplierId"><div class="form-grid"><div class="field"><label>Name</label><input id="supplierName" required></div><div class="field"><label>Contact Person</label><input id="supplierContact"></div><div class="field"><label>Phone</label><input id="supplierPhone" required></div><div class="field"><label>Email</label><input id="supplierEmail" type="email"></div><div class="field full"><label>Address</label><textarea id="supplierAddress"></textarea></div><div class="field full"><label>Medicines Supplied</label><textarea id="supplierMedicines"></textarea></div></div><div class="form-actions"><button class="btn secondary" type="button" data-close-modal="supplierModal">Cancel</button><button class="btn" type="submit">Save Supplier</button></div></form></div></div>
+  <div class="modal" id="orderModal"><div class="modal-content wide"><div class="modal-header"><h2>New Purchase Order</h2><button class="close-btn" data-close-modal="orderModal">&times;</button></div><form id="orderForm"><div class="form-grid"><div class="field"><label>Supplier</label><select id="orderSupplier" required></select></div><div class="field"><label>Order Date</label><input id="orderDate" type="date" required></div><div class="field full"><label>Notes</label><textarea id="orderNotes"></textarea></div></div><div class="card" style="box-shadow:none;margin-top:12px"><div class="form-grid"><div class="field"><label>Medicine</label><select id="orderMedicine"></select></div><div class="field"><label>Quantity</label><input id="orderQty" type="number" min="1" value="1"></div><div class="field"><label>Purchase Price</label><input id="orderPrice" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>&nbsp;</label><button class="btn secondary" id="addOrderItemBtn" type="button">Add Item</button></div></div><div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead><tbody id="orderItemsBody"><tr><td colspan="5">No items added.</td></tr></tbody></table></div></div><div class="form-actions"><button class="btn secondary" type="button" data-close-modal="orderModal">Cancel</button><button class="btn" type="submit">Create Order</button></div></form></div></div>
+  <script src="js/api.js"></script>
+  <script src="js/suppliers.js"></script>
+</body>
+</html>
