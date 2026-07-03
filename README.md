@@ -39,26 +39,57 @@ pharmacy-management-system/
 
 ## Setup Steps
 
-1. Open a terminal in the project folder.
+### 1. Install & Start MySQL (Windows)
+
+If MySQL is not already installed, open PowerShell as **Administrator** and run:
+
+```powershell
+winget install --id Oracle.MySQL --exact --accept-source-agreements
+```
+
+After installation, initialize the data directory and install the service:
+
+```powershell
+# Run these in PowerShell as Administrator
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" --initialize-insecure --datadir="C:\ProgramData\MySQL\MySQL Server 8.4\Data"
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" --install MySQL84 --datadir="C:\ProgramData\MySQL\MySQL Server 8.4\Data"
+Start-Service MySQL84
+```
+
+Set the root password:
+
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql" -u root --skip-password -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'root'; FLUSH PRIVILEGES;"
+```
+
+> **Note:** On macOS/Linux, install MySQL via your package manager (e.g., `brew install mysql` on macOS, `apt install mysql-server` on Ubuntu) and run `sudo mysql` to set the root password.
+
+### 2. Create the Database
+
+Open a terminal in the project folder and import the schema:
 
 ```bash
 cd pharmacy-management-system
 ```
 
-2. Create the MySQL database and seed demo data.
+**Windows (PowerShell):**
+```powershell
+Get-Content database/pharmacy_db.sql | & "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql" -u root -proot
+```
 
+**macOS/Linux:**
 ```bash
 mysql -u root -p < database/pharmacy_db.sql
 ```
 
-3. Install backend dependencies.
+### 3. Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-4. Create your environment file.
+### 4. Configure Environment
 
 ```bash
 copy .env.example .env
@@ -70,25 +101,25 @@ On macOS/Linux, use:
 cp .env.example .env
 ```
 
-5. Edit `backend/.env` and set your MySQL password.
+Open `backend/.env` and set your MySQL password:
 
 ```env
 PORT=5000
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=your_mysql_password
+DB_PASSWORD=root
 DB_NAME=pharmacy_db
 JWT_SECRET=change_this_secret_for_local_demo
 JWT_EXPIRES_IN=8h
 ```
 
-6. Start the server.
+### 5. Start the Server
 
 ```bash
 npm start
 ```
 
-7. Open the application.
+### 6. Open the Application
 
 ```text
 http://localhost:5000
